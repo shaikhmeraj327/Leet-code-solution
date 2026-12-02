@@ -1,18 +1,18 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
+        int n=s.size();
         vector<int>freq(256,0);
         int left=0;
-        int maxLen=0;
-        int n=s.size();
+        int ans=0;
         for(int right=0;right<n;right++){
             freq[s[right]]++;
-            while(left<right && freq[s[right]]>1){
+            while(freq[s[right]]>1 && left<right){
                 freq[s[left]]--;
                 left++;
             }
-            maxLen=max(maxLen,right-left+1);
+            ans=max(ans,right-left+1);
         }
-        return maxLen;
+        return ans;
     }
 };
